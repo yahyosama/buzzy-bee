@@ -4,13 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buzzy Bee Bakery</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .intro-pending::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 6;
+        background: #fff;
+      }
+    }
+  </style>
+  <script>
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const root = document.documentElement;
+      root.classList.add("intro-pending");
+      window.setTimeout(() => root.classList.remove("intro-pending"), 1200);
+    }
+  </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css?v=menu-hover-motion">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script defer src="script.js?v=magnetic-only"></script>
+  <script defer src="script.js?v=first-paint-intro"></script>
 </head>
 <body>
   <div class="intro" aria-hidden="true" hidden>

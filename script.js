@@ -2,7 +2,13 @@ const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 
 async function playIntro() {
   const gsap = window.gsap;
-  if (!gsap || !motion.matches) return;
+  const pending = document.documentElement.classList;
+  if (!gsap || !motion.matches) {
+    pending.remove("intro-pending");
+    return;
+  }
+
+  if (!pending.contains("intro-pending")) return;
 
   const intro = document.querySelector(".intro");
   const curtain = intro.querySelector(".intro-curtain");
@@ -15,9 +21,12 @@ async function playIntro() {
     [".intro-bakery", { x: 52 }],
   ];
 
-  intro.hidden = false;
   try {
     await logo.decode();
+    if (!motion.matches || !pending.contains("intro-pending")) return;
+
+    intro.hidden = false;
+    pending.remove("intro-pending");
     const assembly = gsap.timeline({ defaults: { duration: 0.86, ease: "power3.out" } });
     pieces.forEach(([selector, offset], index) => {
       assembly.fromTo(intro.querySelector(selector), { ...offset, opacity: 0 }, { x: 0, y: 0, opacity: 1 }, 0.12 + index * 0.24);
@@ -36,6 +45,7 @@ async function playIntro() {
       ease: "power3.inOut",
     }).then();
   } finally {
+    pending.remove("intro-pending");
     intro.hidden = true;
   }
 

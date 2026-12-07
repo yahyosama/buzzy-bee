@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buzzy Bee Bakery</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=menu-hover-motion">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="script.js?v=magnetic-only"></script>
+</head>
+<body>
+  <div class="intro" aria-hidden="true" hidden>
+    <div class="intro-curtain"></div>
+    <div class="intro-mark">
+      <span class="intro-emblem"></span>
+      <span class="intro-buzzy"></span>
+      <span class="intro-bee"></span>
+      <span class="intro-bakery"></span>
+    </div>
+  </div>
+  <header>
+    <p class="announcement"><span class="announcement-text">Yule log postal orders close on December 20</span></p>
+    <div class="navbar">
+      <button class="icon-button" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu-drawer" data-drawer="menu-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 8h16M4 16h16"/>
+        </svg>
+      </button>
+      <img class="logo" src="logo.png" width="900" height="115" alt="Buzzy Bee Bakery">
+      <div class="utilities">
+        <button class="icon-button" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="search-drawer" data-drawer="search-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="5.5"/>
+            <path d="m15 15 4.5 4.5"/>
+          </svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Shopping bag, 0 items" aria-haspopup="dialog" aria-controls="bag-drawer" data-drawer="bag-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h14l1 12H4L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/>
+          </svg>
+          <span class="bag-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="hero">
+    <div class="hero-content">
+      <h1>Fresh from the oven<br>Straight to your door.</h1>
+      <div class="hero-actions">
+        <div class="cta-area">
+          <button class="cta cta-primary" type="button">Shop Now</button>
+        </div>
+        <div class="cta-area">
+          <button class="cta" type="button">Find Us</button>
+        </div>
+      </div>
+    </div>
+    <div class="countdown" role="timer" aria-live="off" hidden></div>
+  </main>
+  <dialog class="drawer" id="search-drawer" aria-labelledby="search-title">
+    <div class="drawer-layout">
+      <header class="drawer-header">
+        <h2 id="search-title">Search</h2>
+        <button class="drawer-close" type="button" aria-label="Close search" data-close-drawer><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="drawer-search">
+        <label for="bakery-search">Search the bakery</label>
+        <input id="bakery-search" type="search" placeholder="Try cookies…" autocomplete="off" autofocus>
+        <h3 id="suggestions-title">Popular searches</h3>
+        <ul class="search-suggestions" aria-labelledby="suggestions-title">
+          <li><button type="button">Cookies</button></li>
+          <li><button type="button">Brownies</button></li>
+          <li><button type="button">Yule Logs</button></li>
+        </ul>
+        <p class="search-empty" role="status" hidden>No matching suggestions.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="drawer" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="drawer-layout">
+      <header class="drawer-header">
+        <h2 id="bag-title">Your bag <span>(0)</span></h2>
+        <button class="drawer-close" type="button" aria-label="Close bag" data-close-drawer autofocus><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="bag-empty">
+        <h3>Your bag is empty</h3>
+        <p>You haven’t added anything yet.</p>
+      </div>
+      <footer class="drawer-footer">
+        <div class="cta-area">
+          <button class="cta cta-primary drawer-shop" type="button">Shop Now</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+  <dialog class="drawer menu-drawer" id="menu-drawer" aria-labelledby="menu-title" data-side="left">
+    <div class="drawer-layout">
+      <header class="drawer-header">
+        <h2 id="menu-title">Menu</h2>
+        <button class="drawer-close" type="button" aria-label="Close menu" data-close-drawer autofocus><span aria-hidden="true">×</span></button>
+      </header>
+      <nav class="menu-navigation" aria-label="Bakery navigation">
+        <h3>Shop</h3>
+        <ul class="menu-list">
+          <li>
+            <details name="bakery-menu">
+              <summary class="menu-row">Christmas</summary>
+              <ul class="menu-sublist">
+                <li>Postal yule logs</li>
+                <li>Collect from our shops</li>
+              </ul>
+            </details>
+          </li>
+          <li><span class="menu-row">Shop all</span></li>
+          <li><span class="menu-row">Brookies</span></li>
+          <li><span class="menu-row">Brownies &amp; Blondies</span></li>
+          <li><span class="menu-row">Vegan &amp; Low Gluten</span></li>
+          <li>
+            <details name="bakery-menu">
+              <summary class="menu-row">Boxes &amp; Gifts</summary>
+              <ul class="menu-sublist">
+                <li>Set boxes</li>
+                <li>Gift cards</li>
+                <li>Corporate gifting</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="bakery-menu">
+              <summary class="menu-row">Celebration Cakes</summary>
+              <ul class="menu-sublist">
+                <li>Order a cake</li>
+                <li>Bento cake classes</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+        <h3>Bakery</h3>
+        <ul class="menu-list">
+          <li>
+            <details name="bakery-menu">
+              <summary class="menu-row">About us</summary>
+              <ul class="menu-sublist">
+                <li>Our story</li>
+                <li>Shops &amp; opening hours</li>
+                <li>Allergens</li>
+                <li>FAQs</li>
+                <li>Blog</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="bakery-menu">
+              <summary class="menu-row">Work with us</summary>
+              <ul class="menu-sublist">
+                <li>Jobs</li>
+                <li>Wholesale</li>
+                <li>Collabs</li>
+              </ul>
+            </details>
+          </li>
+          <li><span class="menu-row">Account</span></li>
+        </ul>
+      </nav>
+      <div class="menu-socials">
+        <a href="https://www.facebook.com/buzzybeebakery/" aria-label="Buzzy Bee on Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5H17V4a19 19 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4V10H8v3h2.8v8z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/buzzybee/" aria-label="Buzzy Bee on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
